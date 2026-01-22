@@ -1,0 +1,53 @@
+@if (loaded){
+<div class="row my-3">
+  @for (product of productList(); track product.id) {
+    <div class="col-md-3 my-2">
+      <div class="card shadow-sm">
+        <img [src]="product.image" [alt]="product.title" class="card-img-top">
+        <div class="card-header">
+          <h5 class="card-title">{{ product.title }}</h5>
+        </div>
+        <div class="card-body">
+          <p class="badge bg-primary p-1 text-capitalize">{{product.category}}</p>
+          <p class="card-text text-success"><strong>{{product.price | currency: 'EUR'}}</strong></p>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="btn-group">
+              <button type="button" class="btn btn-sm btn-outline-secondary"
+                      [routerLink]="'/product/edit/'+product.id"><i class="bi bi-pen-fill"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-success" (click)="addToCart(product)">
+                <i class="bi bi-cart3"></i></button>
+            </div>
+            <button type="button" data-bs-toggle="modal" [attr.data-bs-target]="'#deleteModal-'+product.id"
+                    class="btn btn-sm btn-outline-danger" ><i class="bi bi-trash"></i></button>
+          </div>
+          <!-- Modal -->
+          <div class="modal fade" [attr.id]="'deleteModal-'+product.id"
+               tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header bg-danger">
+                  <h1 class="modal-title fs-5" id="modalLabel">Delete product #{{product.id}}</h1>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  Are You sure to delete product #{{product.id}}: <span class="text-danger">{{product.title}}</span>?
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-danger"  data-bs-dismiss="modal" (click)="deleteProduct(product.id)">DELETE</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <small>Rating: {{product.rating.rate}} - Votes: {{product.rating.count}}</small>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+} @else {
+  <app-loading/>
+}

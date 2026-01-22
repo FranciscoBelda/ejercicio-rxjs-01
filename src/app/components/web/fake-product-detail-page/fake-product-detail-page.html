@@ -1,0 +1,143 @@
+@if (loaded) {
+  <div class="row my-3">
+    <div class="col-md-8">
+      @if (idProduct) {
+        <h2 class="text-primary">EDIT PRODUCT</h2>
+      } @else {
+        <h2 class="text-primary">NEW PRODUCT</h2>
+      }
+      <form [formGroup]="productForm" (ngSubmit)="idProduct? updateProduct(): addProduct()">
+        <div class="w-100 my-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" class="form-control" id="title" formControlName="title">
+          @if (title.invalid && (title.touched || title.dirty)){
+            <div class="alert alert-danger my-1">
+              @if (title.errors['required']){
+                <div class="small text-danger">Valid title is required</div>
+              }
+              @if (title.errors['minlength']){
+                <div class="small text-danger">Valid title must have more than 5 characters</div>
+              }
+              @if (title.errors['notOnlyWhiteSpace']){
+                <div class="small text-danger">Valid title will not have only whitespaces</div>
+              }
+            </div>
+          }
+        </div>
+        <div class="w-100 my-3">
+          <label for="description" class="form-label">Description</label>
+          <input type="text" class="form-control" id="description" formControlName="description">
+          @if (description.invalid && (description.touched || description.dirty)){
+            <div class="alert alert-danger my-1">
+              @if (description.errors['required']){
+                <div class="small text-danger">Valid description is required</div>
+              }
+              @if (description.errors['minlength']){
+                <div class="small text-danger">Valid description must have more than 10 characters</div>
+              }
+            </div>
+          }
+
+        </div>
+        <div class="w-100 my-3">
+          <label for="image" class="form-label">URL Image</label>
+          <input type="text" class="form-control" id="image" formControlName="image">
+          @if (image.invalid && (image.touched || image.dirty)){
+            <div class="alert alert-danger my-1">
+              @if (image.errors['required']){
+                <div class="small text-danger">Valid image is required</div>
+              }
+              @if (image.errors['allowedExtension']){
+                <div class="small text-danger">Valid image must have a valid extension (png, jpg or jpeg)</div>
+              }
+            </div>
+          }
+
+        </div>
+        <div class="row my-3">
+          <div class="col-md-3">
+            <label for="category" class="form-label">Category</label>
+            <input type="text" class="form-control" id="category" formControlName="category">
+            @if (category.invalid && (category.touched || category.dirty)){
+              <div class="alert alert-danger my-1">
+                @if (category.errors['required']){
+                  <div class="small text-danger">Valid category is required</div>
+                }
+                @if (category.errors['minlength']){
+                  <div class="small text-danger">Valid category must have more than 3 characters</div>
+                }
+                @if (category.errors['notOnlyWhiteSpace']){
+                  <div class="small text-danger">Valid category will not have only whitespaces</div>
+                }
+              </div>
+            }
+
+          </div>
+          <div class="col-md-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="text" class="form-control" id="price" formControlName="price">
+            @if (price.invalid && (price.touched || price.dirty)){
+              <div class="alert alert-danger my-1">
+                @if (price.errors['required']){
+                  <div class="small text-danger">Valid price is required</div>
+                }
+                @if (price.errors['min']){
+                  <div class="small text-danger">Valid price must be positive</div>
+                }
+              </div>
+            }
+
+          </div>
+          <div class="col-md-6" formGroupName="rating">
+            <div class="row">
+              <div class="col-md-6">
+                <label for="rate" class="form-label">Rate</label>
+                <input type="text" class="form-control" id="rate" formControlName="rate">
+              </div>
+              <div class="col-md-6">
+                <label for="count" class="form-label">Count</label>
+                <input type="text" class="form-control" id="count" formControlName="count">
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-md-12 text-center mt-4">
+            <button class="btn btn-primary" type="submit">SAVE</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="col-md-3 offset-md-1">
+      <h3 class="text-center text-primary">PREVIEW</h3>
+      <div class="card shadow-sm">
+        <img [src]="image.value || 'images/no-image-icon.png'" [alt]="title.value" class="card-img-top">
+        <div class="card-header">
+          <h5 class="card-title">{{ title.value || 'Product Title' }}</h5>
+        </div>
+        <div class="card-body">
+          <p class="badge bg-primary p-1 text-capitalize">{{category.value}}</p>
+          @if (price.value){
+            <p class="card-text text-success"><strong>{{ price.value | currency: 'EUR' }}</strong></p>
+          } @else {
+            <p class="card-text text-success"><strong>{{ 0 | currency: 'EUR' }}</strong></p>
+          }
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="btn-group">
+              <button type="button" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pen-fill"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-success">
+                <i class="bi bi-cart3"></i></button>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>
+        <div class="card-footer">
+          <small>Rating: {{rate.value}} - Votes: {{count.value}}</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+} @else {
+  <app-loading/>
+}

@@ -1,0 +1,38 @@
+<div class="row justify-content-center my-5">
+  <div class="col-md-10 col-lg-8">
+    <h4 class="d-flex justify-content-between align-items-center mb-3">
+      <span class="text-primary">Your cart</span></h4>
+    <ul class="list-group mb-3">
+      <li class="list-group-item d-flex justify-content-between lh-sm">
+        <div class="p-2 me-5">
+          <span class="text-primary fw-bold">IMAGE</span>
+        </div>
+        <div><h6 class="my-0">TITLE</h6>
+          <small class="text-body-secondary">description</small>
+        </div>
+        <span class="text-success fw-bold ms-auto">Price</span>
+        <span class="text-primary fw-bold ms-2">Quantity</span>
+      </li>
+      @for (item of cartItems(); track item.id){
+        <li class="list-group-item d-flex justify-content-between lh-sm">
+          <div class="p-2">
+            <img [src]="item.image" width="100vw" alt="">
+          </div>
+          <div><h6 class="my-0">{{item.title}}</h6>
+            <small class="text-body-secondary">{{item.description}}</small>
+          </div>
+          <span class="text-success fw-bold ms-5">{{item.price | currency: 'EUR'}}</span>
+          <span class="text-primary fw-bold ms-5">
+            <i class="bi bi-arrow-left-circle" (click)="minusItem(item)"></i>
+            {{item.quantity}}
+            <i class="bi bi-arrow-right-circle" (click)="plusItem(item)"></i>
+          </span>
+
+        </li>
+      }
+      <li class="list-group-item d-flex justify-content-between"><span class="fw-bold">Total (EUR)</span>
+        <strong class="text-success">{{cartTotal() | currency: 'EUR'}}</strong>
+      </li>
+    </ul>
+  </div>
+</div>
